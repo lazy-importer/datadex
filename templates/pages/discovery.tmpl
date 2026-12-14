@@ -1,0 +1,33 @@
+{{template "head" .}}
+
+{{$d := .}}{{$g := .Data}}
+<h1>{{$d.T "nav_discovery"}}</h1>
+{{if not $g}}
+<div class="empty-state"><p class="empty-title">{{$d.T "no_results"}}</p></div>
+{{else}}
+<article class="card game-card discovery-card">
+  <a href="/game/{{$g.ID}}?lang={{.T "lang_code"}}" class="card-cover">
+    {{if $g.ImageURL}}<img src="{{$g.ImageURL}}" alt="Cover of {{$g.Title}}">
+    {{else}}<div class="card-cover-empty" aria-hidden="true"></div>{{end}}
+  </a>
+  <div class="card-body">
+    <h2 class="card-title"><a href="/game/{{$g.ID}}?lang={{.T "lang_code"}}">{{$g.Title}}</a></h2>
+    <p class="card-meta">
+      {{if $g.Platform}}<span class="badge badge-platform">{{$g.Platform}}</span>{{end}}
+      {{if $g.Store}}<span class="badge badge-store">{{$g.Store}}</span>{{end}}
+    </p>
+    <p class="card-price">
+      {{if $g.IsFree}}<span class="price-free">{{$d.T "free"}}</span>
+      {{else if gt $g.Price 0.0}}<span class="price-current">${{printf "%.2f" $g.Price}}</span>
+      {{else}}<span class="price-unknown">{{$d.T "unknown"}}</span>{{end}}
+    </p>
+  </div>
+</article>
+{{end}}
+
+<form method="get" action="/discovery">
+  <input type="hidden" name="lang" value="{{$d.T "lang_code"}}">
+  <button type="submit" class="btn btn-primary">{{$d.T "discover_another"}}</button>
+</form>
+
+{{template "foot" .}}

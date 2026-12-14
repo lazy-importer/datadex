@@ -1,0 +1,28 @@
+{{template "head" .}}
+
+<section class="hero">
+  {{$d := .}}
+  <div class="float-stats" role="group" aria-label="Catalog statistics">
+    <p class="float-stat fs-1"><span class="stat-val">{{.Data.Total}}</span><span class="stat-num">{{$d.T "total_games"}}</span></p>
+    <p class="float-stat fs-2"><span class="stat-val">{{.Data.Free}}</span><span class="stat-num">{{$d.T "free_games"}}</span></p>
+    <p class="float-stat fs-3"><span class="stat-val">{{.Data.Paid}}</span><span class="stat-num">{{$d.T "paid_games"}}</span></p>
+    <p class="float-stat fs-4"><span class="stat-val">{{len .Data.Platforms}}</span><span class="stat-num">{{$d.T "platforms"}}</span></p>
+  </div>
+  <h1>{{$d.T "site_name"}}</h1>
+  <p class="hero-tagline">{{$d.T "tagline"}}</p>
+  <a class="btn btn-primary" href="/catalog?lang={{$d.T "lang_code"}}">{{$d.T "open_catalog"}}</a>
+</section>
+
+{{if .Data.RecentDeals}}
+<section class="deals" aria-label="{{$d.T "recent_deals"}}">
+  {{$q := .LangQ}}
+  <h2 class="deals-title">{{$d.T "recent_deals"}}</h2>
+  <div class="deal-viewport">
+    <div class="deal-row">
+      {{range .Data.RecentDeals}}{{template "dealcard" dict . $d $q}}{{end}}
+    </div>
+  </div>
+</section>
+{{end}}
+
+{{template "foot" .}}

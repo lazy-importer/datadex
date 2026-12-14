@@ -1,0 +1,27 @@
+{{define "gamecard"}}
+{{$g := index . 0}}{{$d := index . 1}}{{$q := index . 2}}
+<article class="card game-card">
+  <a href="/game/{{$g.ID}}?lang={{$d.T "lang_code"}}" class="card-cover">
+    {{if $g.ImageURL}}<img src="{{$g.ImageURL}}" alt="Cover of {{$g.Title}}" loading="lazy">
+    {{else}}<div class="card-cover-empty" aria-hidden="true"></div>{{end}}
+  </a>
+  <div class="card-body">
+    <h3 class="card-title"><a href="/game/{{$g.ID}}?lang={{$d.T "lang_code"}}">{{$g.Title}}</a></h3>
+    <p class="card-meta">
+      {{if $g.Platform}}<span class="badge badge-platform">{{$g.Platform}}</span>{{end}}
+      {{if $g.Store}}<span class="badge badge-store">{{$g.Store}}</span>{{end}}
+    </p>
+    <p class="card-price">
+      {{if $g.IsFree}}
+        <span class="price-free">{{$d.T "free"}}</span>
+      {{else if gt $g.Price 0.0}}
+        <span class="price-current">${{printf "%.2f" $g.Price}}</span>
+        {{if gt $g.OriginalPrice 0.0}}<span class="price-original">${{printf "%.2f" $g.OriginalPrice}}</span>{{end}}
+        {{if gt $g.Discount 0.0}}<span class="badge badge-discount">-{{printf "%.0f" $g.Discount}}%</span>{{end}}
+      {{else}}
+        <span class="price-unknown">{{$d.T "unknown"}}</span>
+      {{end}}
+    </p>
+  </div>
+</article>
+{{end}}

@@ -1,0 +1,78 @@
+{{define "head"}}
+<!DOCTYPE html>
+<html lang="{{.T "lang_code"}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{if .Title}}{{.T "site_name"}} · {{.Title}}{{else}}{{.T "site_name"}}{{end}}</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav aria-label="Main navigation" class="container nav">
+    <a class="brand" href="/?lang={{.T "lang_code"}}">{{.T "site_name"}}</a>
+    <ul class="nav-links">
+      <li><a href="/catalog?lang={{.T "lang_code"}}">{{.T "nav_catalog"}}</a></li>
+      <li><a href="/favorites?lang={{.T "lang_code"}}">{{.T "nav_favorites"}}</a></li>
+      <li><a href="/discovery?lang={{.T "lang_code"}}">{{.T "nav_discovery"}}</a></li>
+      <li><a href="/statistics?lang={{.T "lang_code"}}">{{.T "nav_statistics"}}</a></li>
+      <li><a href="/comparer?lang={{.T "lang_code"}}">{{.T "nav_comparer"}}</a></li>
+      <li><a href="/about?lang={{.T "lang_code"}}">{{.T "nav_about"}}</a></li>
+    </ul>
+    <details class="lang-switch">
+      <summary aria-label="Switch language">{{if eq (.T "lang_code") "en"}}FR{{else}}EN{{end}}</summary>
+      <ul class="lang-menu">
+        <li><a href="?lang=en" {{if eq (.T "lang_code") "en"}}class="current" aria-current="page"{{end}}>English</a></li>
+        <li><a href="?lang=fr" {{if eq (.T "lang_code") "fr"}}class="current" aria-current="page"{{end}}>Français</a></li>
+      </ul>
+    </details>
+  </nav>
+</header>
+<main id="main" class="container">
+{{end}}
+
+{{define "foot"}}
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p class="footer-brand">{{.T "site_name"}}</p>
+        <p class="footer-tagline">{{.T "tagline"}}</p>
+      </div>
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h3>{{.T "nav_catalog"}}</h3>
+        <ul>
+          <li><a href="/catalog?lang={{.T "lang_code"}}">{{.T "nav_catalog"}}</a></li>
+          <li><a href="/favorites?lang={{.T "lang_code"}}">{{.T "nav_favorites"}}</a></li>
+          <li><a href="/discovery?lang={{.T "lang_code"}}">{{.T "nav_discovery"}}</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h3>{{.T "nav_about"}}</h3>
+        <ul>
+          <li><a href="/statistics?lang={{.T "lang_code"}}">{{.T "nav_statistics"}}</a></li>
+          <li><a href="/comparer?lang={{.T "lang_code"}}">{{.T "nav_comparer"}}</a></li>
+          <li><a href="/about?lang={{.T "lang_code"}}">{{.T "nav_about"}}</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>{{.T "about_sources_title"}}</h3>
+        <ul>
+          <li><a href="https://www.freetogame.com/api-doc" target="_blank" rel="noopener noreferrer">FreeToGame</a></li>
+          <li><a href="https://www.cheapshark.com/api" target="_blank" rel="noopener noreferrer">CheapShark</a></li>
+          <li><a href="https://steamcommunity.com/dev" target="_blank" rel="noopener noreferrer">Steam</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>{{.T "footer_rights"}}</span>
+      <a href="/about?lang={{.T "lang_code"}}">{{.T "footer_tech"}}</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,89 @@
+{{template "head" .}}
+
+{{$d := .}}{{$q := .LangQ}}{{$cd := .Data}}
+<section class="catalog-toolbar">
+  <h1>{{$d.T "nav_catalog"}}</h1>
+  <p class="results-count">{{$cd.Page.Total}} {{$d.T "results"}}</p>
+</section>
+
+<form method="get" action="/catalog" class="filters" role="search">
+  <input type="hidden" name="lang" value="{{$d.T "lang_code"}}">
+  <div class="filter-row">
+    <label>
+      <span>{{$d.T "search"}}</span>
+      <input type="search" name="q" value="{{$cd.Q.Search}}" placeholder="{{$d.T "search_placeholder"}}">
+    </label>
+    <label>
+      <span>{{$d.T "platform"}}</span>
+      <select name="platform">
+        <option value="">{{$d.T "all_platforms"}}</option>
+        {{$cur := $cd.Q.Platform}}
+        {{range $cd.Platforms}}
+          <option value="{{.}}"{{if eq . $cur}} selected{{end}}>{{.}}</option>
+        {{end}}
+      </select>
+    </label>
+    <label>
+      <span>{{$d.T "price_type"}}</span>
+      <select name="price">
+        <option value="">{{$d.T "all_prices"}}</option>
+        <option value="free"{{if eq $cd.Q.PriceType "free"}} selected{{end}}>{{$d.T "free_only"}}</option>
+        <option value="paid"{{if eq $cd.Q.PriceType "paid"}} selected{{end}}>{{$d.T "paid_only"}}</option>
+      </select>
+    </label>
+    <label class="price-pair">
+      <span>{{$d.T "min_price"}} / {{$d.T "max_price"}}</span>
+      <span class="price-inputs">
+        <input type="number" name="min" value="{{if gt $cd.Q.MinPrice 0.0}}{{$cd.Q.MinPrice}}{{end}}" min="0" step="0.01" placeholder="0">
+        <input type="number" name="max" value="{{if gt $cd.Q.MaxPrice 0.0}}{{$cd.Q.MaxPrice}}{{end}}" min="0" step="0.01" placeholder="∞">
+      </span>
+    </label>
+    <label>
+      <span>{{$d.T "sort"}}</span>
+      <select name="sort">
+        <option value="title"{{if eq $cd.Q.Sort "title"}} selected{{end}}>{{$d.T "sort_title"}}</option>
+        <option value="title_desc"{{if eq $cd.Q.Sort "title_desc"}} selected{{end}}>{{$d.T "sort_title_desc"}}</option>
+        <option value="price_asc"{{if eq $cd.Q.Sort "price_asc"}} selected{{end}}>{{$d.T "sort_price_asc"}}</option>
+        <option value="price_desc"{{if eq $cd.Q.Sort "price_desc"}} selected{{end}}>{{$d.T "sort_price_desc"}}</option>
+        <option value="discount"{{if eq $cd.Q.Sort "discount"}} selected{{end}}>{{$d.T "sort_discount"}}</option>
+        <option value="release"{{if eq $cd.Q.Sort "release"}} selected{{end}}>{{$d.T "sort_release"}}</option>
+      </select>
+    </label>
+    <label>
+      <span>{{$d.T "per_page"}}</span>
+      <select name="perPage">
+        <option value="10"{{if eq $cd.Q.PerPage 10}} selected{{end}}>10</option>
+        <option value="20"{{if eq $cd.Q.PerPage 20}} selected{{end}}>20</option>
+        <option value="30"{{if eq $cd.Q.PerPage 30}} selected{{end}}>30</option>
+      </select>
+    </label>
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="btn btn-primary">{{$d.T "apply"}}</button>
+    <a class="btn btn-ghost" href="/catalog?lang={{$d.T "lang_code"}}">{{$d.T "reset"}}</a>
+    <a class="btn btn-ghost" href="{{$cd.CSVURL}}">{{$d.T "export_csv"}}</a>
+  </div>
+</form>
+
+{{if eq (len $cd.Page.Items) 0}}
+<div class="empty-state">
+  <p class="empty-title">{{$d.T "no_results"}}</p>
+  <p class="empty-hint">{{$d.T "no_results_hint"}}</p>
+</div>
+{{else}}
+<div class="grid">
+  {{range $cd.Page.Items}}{{template "gamecard" dict . $d $q}}{{end}}
+</div>
+
+<nav class="pagination" aria-label="Pagination">
+  {{if $cd.Page.HasPrev}}
+    <a class="btn btn-ghost" href="{{$cd.PrevURL}}">{{$d.T "prev"}}</a>
+  {{end}}
+  <span class="page-info">{{$d.T "page"}} {{$cd.Page.Page}} / {{$cd.Page.TotalPages}}</span>
+  {{if $cd.Page.HasNext}}
+    <a class="btn btn-ghost" href="{{$cd.NextURL}}">{{$d.T "next"}}</a>
+  {{end}}
+</nav>
+{{end}}
+
+{{template "foot" .}}

@@ -1,0 +1,26 @@
+{{template "head" .}}
+
+{{$d := .}}
+<h1>{{$d.T "nav_statistics"}}</h1>
+
+<div class="chart-box" style="margin-bottom: 2rem;">
+  <h2>{{$d.T "games_by_platform"}}</h2>
+  <div style="overflow-x: auto;">
+    {{.Data.Bar}}
+  </div>
+  <p class="chart-summary" style="margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem;">
+    {{.Data.BarSummary}}
+  </p>
+</div>
+
+<div class="chart-box">
+  <h2>Évolution des sorties par année</h2>
+  <div style="overflow-x: auto;">
+    {{.Data.Curve}}
+  </div>
+  <p class="chart-summary" style="margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem;">
+    {{.Data.CurveSummary}}
+  </p>
+</div>
+
+{{template "foot" .}}

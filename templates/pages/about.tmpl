@@ -1,0 +1,48 @@
+{{template "head" .}}
+
+{{$d := .}}
+<h1>{{$d.T "about_title"}}</h1>
+
+<section>
+  <h2>{{$d.T "about_title"}}</h2>
+  <p>{{$d.T "about_desc"}}</p>
+</section>
+
+<section>
+  <h2>{{$d.T "data_sources"}}</h2>
+  <ul>
+    <li><a href="https://www.freetogame.com/api-doc" target="_blank" rel="noopener noreferrer">FreeToGame API</a> · free-to-play games (no key).</li>
+    <li><a href="https://www.cheapshark.com/api" target="_blank" rel="noopener noreferrer">CheapShark API</a> · deals & store prices (no key, descriptive User-Agent required).</li>
+    <li><a href="https://steamcommunity.com/dev" target="_blank" rel="noopener noreferrer">Steam Web API</a> · app search & details (store endpoints keyless; <code>STEAM_API_KEY</code> optional for key-gated endpoints).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>{{$d.T "team"}}</h2>
+  <ul><li>DataDex team · B1 Cyber / B1 Info</li></ul>
+</section>
+
+<section>
+  <h2>{{$d.T "tech_decisions"}}</h2>
+  <ul>
+    <li>Go standard library only; no third-party dependencies.</li>
+    <li>All search, filtering, sorting and pagination done server-side in Go, never delegated to API query parameters.</li>
+    <li>HTML rendered with <code>html/template</code>; charts generated as server-side SVG.</li>
+    <li>Concurrent aggregation with per-source timeouts; a failing source degrades gracefully.</li>
+    <li>Fallback catalog from <code>data/fallback_games.json</code> when every API is unreachable.</li>
+    <li>Favorites persisted in <code>data/favorites.json</code>; in-memory catalog cache with TTL.</li>
+    <li>Security headers and request logging with duration on every response.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>{{$d.T "faq_title"}}</h2>
+  <dl class="faq">
+    <dt>{{$d.T "faq_q1"}}</dt><dd>{{$d.T "faq_a1"}}</dd>
+    <dt>{{$d.T "faq_q2"}}</dt><dd>{{$d.T "faq_a2"}}</dd>
+    <dt>{{$d.T "faq_q3"}}</dt><dd>{{$d.T "faq_a3"}}</dd>
+    <dt>{{$d.T "faq_q4"}}</dt><dd>{{$d.T "faq_a4"}}</dd>
+  </dl>
+</section>
+
+{{template "foot" .}}
