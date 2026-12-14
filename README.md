@@ -3,7 +3,7 @@
 Un site web d'agrégation de jeux vidéo développé en Go (sans dépendance externe, bibliothèque standard uniquement).
 DataDex unifie les jeux de trois APIs publiques  **FreeToGame**, **CheapShark** et **Steam**  au sein d'un catalogue unique : recherche, filtres combinables, tri, comparaison, découverte aléatoire, export CSV et graphiques SVG calculés côté serveur.
 
-Projet réalisé dans le cadre du module **Développement Web & Consommation d'API (B1 Cyber et B1 Info)**.
+Projet réalisé dans le cadre du module **Développement Web & Consommation d'API (B1 Cyber et B1 Info)**. 
 
 ---
 
