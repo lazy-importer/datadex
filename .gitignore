@@ -1,0 +1,25 @@
+# Binaries
+gaming-explorer
+*.exe
+
+# Test and coverage artifacts
+*.test
+*.out
+
+# Local secrets  never commit API keys
+.env
+.env.*
+
+# Runtime data (favorites are user state, fallback is rebuilt at runtime)
+data/favorites.json
+data/fallback_games.json
+
+# Runtime logs
+data/*.log
+
+# Editors
+.idea/
+.vscode/
+
+# Course material
+Projet DataDex - fetch show.pdf
