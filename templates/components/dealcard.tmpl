@@ -1,0 +1,35 @@
+{{define "dealcard"}}
+{{$g := index . 0}}{{$d := index . 1}}{{$q := index . 2}}
+<article class="deal-card">
+  <a class="deal-cover" href="/game/{{$g.ID}}?lang={{$d.T "lang_code"}}" aria-label="{{$g.Title}}">
+    {{if $g.ImageURL}}
+      <img src="{{$g.ImageURL | imgbig}}" alt="Cover of {{$g.Title}}" loading="lazy">
+    {{else}}
+      <span class="deal-cover-empty" aria-hidden="true"></span>
+    {{end}}
+    {{if $g.IsFree}}
+      <span class="badge badge-free deal-flag">{{$d.T "free"}}</span>
+    {{else if gt $g.Discount 0.0}}
+      <span class="badge badge-discount deal-flag">-{{printf "%.0f" $g.Discount}}%</span>
+    {{end}}
+    <span class="deal-scrim" aria-hidden="true"></span>
+    <span class="deal-info">
+      <span class="deal-title">{{$g.Title}}</span>
+      <span class="deal-meta">
+        {{if $g.Platform}}<span class="badge badge-platform">{{$g.Platform}}</span>{{end}}
+        {{if $g.Store}}<span class="badge badge-store">{{$g.Store}}</span>{{end}}
+      </span>
+      <span class="deal-price">
+        {{if $g.IsFree}}
+          <span class="price-free">{{$d.T "free"}}</span>
+        {{else if gt $g.Price 0.0}}
+          <span class="price-current">${{printf "%.2f" $g.Price}}</span>
+          {{if gt $g.OriginalPrice 0.0}}<span class="price-original">${{printf "%.2f" $g.OriginalPrice}}</span>{{end}}
+        {{else}}
+          <span class="price-unknown">{{$d.T "unknown"}}</span>
+        {{end}}
+      </span>
+    </span>
+  </a>
+</article>
+{{end}}

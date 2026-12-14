@@ -1,0 +1,7 @@
+{{define "err"}}{{template "head" .}}
+<section class="empty-state">
+  <h1>{{.Title}}</h1>
+  <p class="empty-title">{{.Data}}</p>
+  <a class="btn btn-primary" href="/?lang={{.T "lang_code"}}">{{.T "nav_home"}}</a>
+</section>
+{{template "foot" .}}{{end}}

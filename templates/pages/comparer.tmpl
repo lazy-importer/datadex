@@ -1,0 +1,78 @@
+{{template "head" .}}
+
+{{$d := .}}{{$cd := .Data}}
+<h1>{{$d.T "compare_title"}}</h1>
+
+<form method="get" action="/comparer" class="filters compare-form" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; margin-bottom: 2rem;">
+  <input type="hidden" name="lang" value="{{$d.T "lang_code"}}">
+  <label style="flex: 1; min-width: 260px;">
+    <span style="display: block; margin-bottom: 0.35rem; font-weight: 500;">{{$d.T "compare_pick_a"}}</span>
+    <input type="text" name="a" list="games-list" value="{{if $cd.FoundA}}{{$cd.A.Title}}{{else}}{{$cd.QueryA}}{{end}}" placeholder="Tapez le nom ou l'ID (ex: Portal, 2373980)..." autocomplete="off" required style="width: 100%; padding: 0.6rem 0.8rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--fg);">
+  </label>
+  <label style="flex: 1; min-width: 260px;">
+    <span style="display: block; margin-bottom: 0.35rem; font-weight: 500;">{{$d.T "compare_pick_b"}}</span>
+    <input type="text" name="b" list="games-list" value="{{if $cd.FoundB}}{{$cd.B.Title}}{{else}}{{$cd.QueryB}}{{end}}" placeholder="Tapez le nom ou l'ID (ex: 2XKO, 621)..." autocomplete="off" required style="width: 100%; padding: 0.6rem 0.8rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--fg);">
+  </label>
+  <datalist id="games-list">
+    {{range $cd.Choices}}
+    <option value="{{.Title}}">{{.Store}} ({{.Platform}})</option>
+    {{end}}
+  </datalist>
+  <button type="submit" class="btn btn-primary" style="padding: 0.65rem 1.4rem; height: fit-content;">{{$d.T "compare_btn"}}</button>
+</form>
+
+{{if and $cd.FoundA $cd.FoundB}}
+{{$a := $cd.A}}{{$b := $cd.B}}
+{{if $cd.IsSame}}
+<div class="note" style="margin: 1rem 0 1.5rem; padding: 0.85rem 1.2rem; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 4px;">
+  ℹ️ Vous comparez le même jeu (<strong>{{$a.Title}}</strong>) avec lui-même.
+</div>
+{{end}}
+<table class="compare-table" style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+  <thead>
+    <tr style="border-bottom: 2px solid var(--border); text-align: left;">
+      <th scope="col" style="padding: 0.8rem 1rem; width: 20%;">Propriété</th>
+      <th scope="col" style="padding: 0.8rem 1rem; width: 40%;"><a href="/game/{{$a.ID}}?lang={{$d.T "lang_code"}}">{{$a.Title}}</a></th>
+      <th scope="col" style="padding: 0.8rem 1rem; width: 40%;"><a href="/game/{{$b.ID}}?lang={{$d.T "lang_code"}}">{{$b.Title}}</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom: 1px solid var(--border);{{if eq $cd.DiffProperty "price"}} font-weight: bold; background: rgba(58, 166, 160, 0.12);{{end}}">
+      <th scope="row" style="padding: 0.8rem 1rem;">{{$d.T "price"}}</th>
+      <td style="padding: 0.8rem 1rem;">{{if $a.IsFree}}<span class="price-free">{{$d.T "free"}}</span>{{else if gt $a.Price 0.0}}${{printf "%.2f" $a.Price}}{{else}}{{$d.T "unknown"}}{{end}}</td>
+      <td style="padding: 0.8rem 1rem;">{{if $b.IsFree}}<span class="price-free">{{$d.T "free"}}</span>{{else if gt $b.Price 0.0}}${{printf "%.2f" $b.Price}}{{else}}{{$d.T "unknown"}}{{end}}</td>
+    </tr>
+    <tr style="border-bottom: 1px solid var(--border);{{if eq $cd.DiffProperty "platform"}} font-weight: bold; background: rgba(58, 166, 160, 0.12);{{end}}">
+      <th scope="row" style="padding: 0.8rem 1rem;">{{$d.T "platform"}}</th>
+      <td style="padding: 0.8rem 1rem;">{{if $a.Platform}}{{$a.Platform}}{{else}}{{$d.T "unknown"}}{{end}}</td>
+      <td style="padding: 0.8rem 1rem;">{{if $b.Platform}}{{$b.Platform}}{{else}}{{$d.T "unknown"}}{{end}}</td>
+    </tr>
+    <tr style="border-bottom: 1px solid var(--border);{{if eq $cd.DiffProperty "store"}} font-weight: bold; background: rgba(58, 166, 160, 0.12);{{end}}">
+      <th scope="row" style="padding: 0.8rem 1rem;">{{$d.T "store"}}</th>
+      <td style="padding: 0.8rem 1rem;">{{if $a.Store}}{{$a.Store}}{{else}}{{$d.T "unknown"}}{{end}}</td>
+      <td style="padding: 0.8rem 1rem;">{{if $b.Store}}{{$b.Store}}{{else}}{{$d.T "unknown"}}{{end}}</td>
+    </tr>
+    <tr style="border-bottom: 1px solid var(--border);">
+      <th scope="row" style="padding: 0.8rem 1rem;">{{$d.T "free"}}/{{$d.T "paid"}}</th>
+      <td style="padding: 0.8rem 1rem;">{{if $a.IsFree}}{{$d.T "free"}}{{else}}{{$d.T "paid"}}{{end}}</td>
+      <td style="padding: 0.8rem 1rem;">{{if $b.IsFree}}{{$d.T "free"}}{{else}}{{$d.T "paid"}}{{end}}</td>
+    </tr>
+    <tr style="border-bottom: 1px solid var(--border);{{if eq $cd.DiffProperty "discount"}} font-weight: bold; background: rgba(58, 166, 160, 0.12);{{end}}">
+      <th scope="row" style="padding: 0.8rem 1rem;">{{$d.T "discount"}}</th>
+      <td style="padding: 0.8rem 1rem;">{{if gt $a.Discount 0.0}}-{{printf "%.0f" $a.Discount}}%{{else}}-{{end}}</td>
+      <td style="padding: 0.8rem 1rem;">{{if gt $b.Discount 0.0}}-{{printf "%.0f" $b.Discount}}%{{else}}-{{end}}</td>
+    </tr>
+  </tbody>
+</table>
+{{else if or (ne $cd.QueryA "") (ne $cd.QueryB "")}}
+<div class="empty-state" style="margin-top: 2rem; padding: 2rem; text-align: center; background: var(--surface); border-radius: 8px;">
+  <p class="empty-title" style="font-size: 1.15rem; color: var(--warning); margin-bottom: 0.75rem;">⚠️ Jeu introuvable :</p>
+  <ul style="list-style: none; padding: 0; margin: 0 0 1rem 0; font-size: 1rem;">
+    {{if not $cd.FoundA}}<li style="margin: 0.35rem 0;">• « <strong>{{$cd.QueryA}}</strong> » n'a pas été trouvé dans le catalogue.</li>{{end}}
+    {{if not $cd.FoundB}}<li style="margin: 0.35rem 0;">• « <strong>{{$cd.QueryB}}</strong> » n'a pas été trouvé dans le catalogue.</li>{{end}}
+  </ul>
+  <p style="color: var(--muted); font-size: 0.95rem;">Astuce : commencez à taper les premières lettres dans le champ pour choisir directement dans la liste des suggestions.</p>
+</div>
+{{end}}
+
+{{template "foot" .}}

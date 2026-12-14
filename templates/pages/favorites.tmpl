@@ -1,0 +1,15 @@
+{{template "head" .}}
+
+{{$d := .}}{{$q := .LangQ}}
+<h1>{{$d.T "nav_favorites"}}</h1>
+{{if not .Data}}
+<div class="empty-state">
+  <p class="empty-title">{{$d.T "fav_empty"}}</p>
+</div>
+{{else}}
+<div class="grid">
+  {{range .Data}}{{template "gamecard" dict . $d $q}}{{end}}
+</div>
+{{end}}
+
+{{template "foot" .}}
